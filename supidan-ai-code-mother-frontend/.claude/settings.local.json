@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p src/api)",
+      "Bash(npm run:*)",
+      "Bash(node_modules/.bin/openapi2ts.cmd)",
+      "Bash(node -e \"console.log\\(require\\(''fs''\\).readFileSync\\(''d:/chengxukaifa/java_writing/supidan-ai-code-mother-backend/supidan-ai-code-mother-frontend/src/pages/User/UserLoginPage.vue'', ''utf8''\\)\\)\")",
+      "mcp__MiniMax__understand_image",
+      "Bash(npm list:*)",
+      "Bash(npm install:*)"
+    ]
+  }
+}

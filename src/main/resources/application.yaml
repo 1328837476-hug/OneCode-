@@ -1,0 +1,68 @@
+spring:
+  profiles:
+    active: local
+  application:
+    name:supidan-ai-code-mother-backend
+  datasource:
+    url: jdbc:mysql://localhost:3306/supidan_ai_code_mother?useUnicode=true&characterEncoding=utf-8&useSSL=false&allowPublicKeyRetrieval=true&zeroDateTimeBehavior=convertToNull&transformedBitIsBoolean=true&allowMultiQueries=true&tinyInt1isBit=false&allowLoadLocalInfile=true&allowUrlInLocalInfile=true&allowMultiQueries=true&allowPublicKeyRetrieval=true&allowPublicKeyRetrieval=true&allowPublicKeyRetrieval=true&allowPublicKeyRetrieval=true
+    username: root
+    password: 203619
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # redis
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password:
+      ttl: 3600
+      database: 0
+
+  # session 配置
+  session:
+    store-type: redis
+    # session 30 天过期
+    timeout: 2592000
+server:
+  port: 8123
+  servlet:
+    context-path: /api
+    # cookie 30 天过期
+    session:
+      cookie:
+        max-age: 2592000
+
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  group-configs:
+    - group: 'default'
+      packages-to-scan: com.supidan.supidanaicodemother.controller
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+# knife4j
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+  openapi:
+    title: Supidan AI Code Mother API
+    description: AI代码生成平台接口文档
+    version: v1.0
+    group:
+      default:
+        group-name: default
+        api-rule: packages
+        api-rule-resources:
+          - com.supidan.supidanaicodemother.controller
+
+mybatis-flex:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  default-mapper-package: com.supidan.supidanaicodemother.mapper
+
+logging:
+  level:
+    dev.langchain4j: DEBUG
+    org.springframework.web.client: DEBUG
+    org.springframework.http: DEBUG
